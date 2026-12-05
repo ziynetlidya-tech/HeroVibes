@@ -1413,3 +1413,10 @@ a:focus, button:focus, input:focus, select:focus, textarea:focus {
   font-size: 0.85rem;
   line-height: 1.4;
 }
+
+header nav a, .navbar a, .nav-links a { white-space: nowrap; }
+.nav-links, header nav ul { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; }
+@media (max-width: 1180px) { .nav-links, header nav ul { gap: 10px; font-size: 0.88rem; } }
+input[placeholder*="Tutar girin"], .askida-cart-input { min-width: 155px !important; padding-right: 42px !important; box-sizing: border-box; }
+.product-detail-img-box .badge-tag, .product-detail-img-box .badge-verified { top: auto; bottom: 12px; }
+.btn-accent, .btn-accent svg, .btn-accent i { color: #0A192F !important; }
