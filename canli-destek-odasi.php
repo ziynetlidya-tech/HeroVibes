@@ -9,63 +9,72 @@ require_once __DIR__ . '/includes/header.php';
         <span class="section-badge">GÖRÜNTÜLÜ VE ERİŞİLEBİLİR GÖRÜŞME ODASI</span>
         <h1 class="section-title">İşaret Diliyle Canlı Destek Odası</h1>
         <p class="section-subtitle">
-            İşitme engelli kullanıcılarımız için uçtan uca şifreli, doğrudan tarayıcı üzerinden çalışan görüntülü işaret dili tercüman odası.
+            İşitme engelli kullanıcılarımız için tarayıcı üzerinden kamera ve metin destekli işaret dili görüşme bekleme odası. Birebir canlı tercüman bağlantısı için randevu saatinde odaya katılabilirsiniz.
         </p>
+    </div>
+
+    <!-- Bekleme / Ön İzleme Bilgilendirme Bandı -->
+    <div style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1E3A8A; border-radius:12px; padding:14px 20px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div style="font-size:0.9rem;">
+            <strong>ℹ️ Oda Durumu:</strong> Şu an kamera/mikrofon testi ve hızlı yazılı ön görüşme modundasınız. Canlı tercüman bağlantısı için randevu almanız gerekir.
+        </div>
+        <a href="iletisim.php#isaret-dili" class="btn btn-accent" style="padding:8px 16px; font-size:0.85rem;">
+            📅 Canlı Tercüman Randevusu Al
+        </a>
     </div>
 
     <!-- Görüşme Odası Ana Kutusu -->
     <div style="background:#0A192F; border-radius:20px; overflow:hidden; box-shadow:var(--shadow-lg); border:2px solid #00C4CC; margin-bottom:40px;">
-        
+
         <!-- Üst Bilgi Barı -->
         <div style="background:#172A45; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid rgba(255,255,255,0.1);">
             <div style="display:flex; align-items:center; gap:10px;">
                 <span style="font-size:1.6rem;">🤟</span>
                 <div>
-                    <h3 style="font-size:1.05rem; color:#FFFFFF; margin:0; font-weight:800;">HeroVibes İşaret Dili Tercüman Odası #HV-774</h3>
-                    <span style="font-size:0.8rem; color:#10B981; font-weight:700;">● Canlı Yayında / Tercüman Bağlı</span>
+                    <h3 style="font-size:1.05rem; color:#FFFFFF; margin:0; font-weight:800;">HeroVibes İşaret Dili Destek Odası #HV-774</h3>
+                    <span style="font-size:0.8rem; color:#FBBF24; font-weight:700;">● Ön Görüşme &amp; Kamera Test Modu</span>
                 </div>
             </div>
             <div style="display:flex; align-items:center; gap:14px;">
                 <div style="background:rgba(255,255,255,0.1); padding:6px 14px; border-radius:8px; color:#00C4CC; font-weight:700; font-size:0.9rem;">
-                    ⏱️ Kalan Süre: <span id="call-timer">29:45</span>
+                    ⏱️ Oturum Süresi: <span id="call-timer">30:00</span>
                 </div>
                 <button type="button" onclick="endCall()" class="btn btn-danger" style="padding:6px 16px; font-size:0.85rem;">
-                    ✕ Görüşmeyi Bitir
+                    ✕ Odadan Ayrıl
                 </button>
             </div>
         </div>
 
-        <!-- Video Alanı (İki Ekran Yan Yana) -->
+        <!-- Video Alanı -->
         <div class="video-room-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:20px; background:#0B132B;">
-            
+
             <!-- Sol: İşaret Dili Tercümanı Ekranı -->
             <div style="background:#1E293B; border-radius:14px; overflow:hidden; position:relative; min-height:360px; display:flex; flex-direction:column; justify-content:center; align-items:center; border:2px solid #00C4CC;">
-                <!-- Tercüman Görseli / Animasyonu -->
                 <div id="translator-screen" style="text-align:center; padding:30px;">
                     <div style="width:110px; height:110px; border-radius:50%; background:#00C4CC; color:#0A192F; font-size:3rem; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; border:4px solid #FFFFFF;">
                         🤟
                     </div>
-                    <h4 style="color:#FFFFFF; font-size:1.15rem; margin-bottom:4px;">Sertifikalı İşaret Dili Tercümanı</h4>
-                    <span style="color:#94A3B8; font-size:0.85rem;">Türk İşaret Dili (TİD) Uzmanı</span>
-                    <div style="margin-top:16px; background:rgba(0,196,204,0.2); color:#00C4CC; padding:6px 12px; border-radius:6px; font-size:0.85rem; display:inline-block;">
-                        👋 "Merhaba! Size nasıl yardımcı olabilirim?"
+                    <h4 style="color:#FFFFFF; font-size:1.15rem; margin-bottom:4px;">Türk İşaret Dili (TİD) Destek Ekibi</h4>
+                    <span style="color:#94A3B8; font-size:0.85rem;">Randevu saatinde görüntülü yayın bu ekranda başlar</span>
+                    <div style="margin-top:16px; background:rgba(0,196,204,0.2); color:#00C4CC; padding:8px 14px; border-radius:6px; font-size:0.85rem; display:inline-block;">
+                        👋 Sorunuzu aşağıdan yazabilir veya kameranızı test edebilirsiniz.
                     </div>
                 </div>
 
                 <div style="position:absolute; bottom:12px; left:12px; background:rgba(10,25,47,0.85); color:#FFFFFF; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:700;">
-                    Tercüman: Selin Y. (TİD Onaylı)
+                    Tercüman Bekleme Ekranı
                 </div>
             </div>
 
             <!-- Sağ: Kullanıcının Kendi Kamerası -->
             <div style="background:#1E293B; border-radius:14px; overflow:hidden; position:relative; min-height:360px; display:flex; flex-direction:column; justify-content:center; align-items:center; border:1px solid rgba(255,255,255,0.15);">
                 <video id="user-webcam" autoplay playsinline muted style="width:100%; height:100%; object-fit:cover; display:none;"></video>
-                
+
                 <div id="camera-placeholder" style="text-align:center; padding:30px;">
                     <div style="font-size:3rem; margin-bottom:12px;">📷</div>
                     <h4 style="color:#FFFFFF; font-size:1.05rem; margin-bottom:8px;">Kameranız Kapalı</h4>
                     <p style="color:#94A3B8; font-size:0.85rem; max-width:280px; margin:0 auto 16px;">
-                        İşaret diliyle iletişim kurabilmek için lütfen aşağıdaki butondan kameranızı açınız.
+                        İşaret diliyle görüşme öncesi kameranızı ve ışığınızı test etmek için aşağıdaki butona tıklayınız.
                     </p>
                     <button type="button" onclick="startWebcam()" class="btn btn-accent" style="padding:10px 20px; font-size:0.9rem;">
                         📹 Kamerayı Başlat
@@ -79,6 +88,14 @@ require_once __DIR__ . '/includes/header.php';
 
         </div>
 
+        <!-- Hızlı Mesaj Seçenekleri (Erişilebilir Tek Tık) -->
+        <div style="background:#0F1E38; padding:10px 24px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; border-top:1px solid rgba(255,255,255,0.08);">
+            <span style="font-size:0.8rem; color:#94A3B8; font-weight:700;">Hızlı Mesajlar:</span>
+            <button type="button" onclick="sendQuickMessage('Ürün kullanımı hakkında işaret diliyle bilgi almak istiyorum.')" class="a11y-btn" style="padding:6px 12px; font-size:0.8rem;">Ürün Bilgisi</button>
+            <button type="button" onclick="sendQuickMessage('Siparişim ve kargo durumu hakkında destek istiyorum.')" class="a11y-btn" style="padding:6px 12px; font-size:0.8rem;">Sipariş / Kargo</button>
+            <button type="button" onclick="sendQuickMessage('Askıda Ürün bağışı veya başvurusu hakkında bilgi almak istiyorum.')" class="a11y-btn" style="padding:6px 12px; font-size:0.8rem;">Askıda Ürün</button>
+        </div>
+
         <!-- Alt Kontrol ve Sohbet Barı -->
         <div style="background:#172A45; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -86,16 +103,14 @@ require_once __DIR__ . '/includes/header.php';
                     📹 Kamera: Kapalı
                 </button>
                 <button type="button" id="btn-toggle-mic" onclick="toggleMic()" class="a11y-btn" style="padding:10px 16px; font-size:0.9rem;">
-                    🎤 Mikrofon: Açık
-                </button>
-                <button type="button" onclick="showQuickSigns()" class="a11y-btn" style="background:#00C4CC; color:#0A192F; font-weight:700; padding:10px 16px; font-size:0.9rem;">
-                    💬 Hızlı Metin Mesajı
+                    🎤 Mikrofon: Kapalı
                 </button>
             </div>
 
             <!-- Hızlı Yazışma Girişi -->
-            <div style="display:flex; gap:8px; flex:1; max-width:450px;">
-                <input type="text" id="room-text-input" placeholder="Tercümana yazılı mesaj iletin..." style="flex:1; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:0.9rem;" onkeydown="if(event.key==='Enter') sendRoomMessage();">
+            <div style="display:flex; gap:8px; flex:1; max-width:480px;">
+                <label for="room-text-input" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">Destek ekibine yazılı mesaj iletin</label>
+                <input type="text" id="room-text-input" placeholder="Destek ekibine yazılı mesaj iletin..." style="flex:1; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:0.9rem;" onkeydown="if(event.key==='Enter') sendRoomMessage();">
                 <button type="button" onclick="sendRoomMessage()" class="btn btn-accent" style="padding:10px 18px;">
                     Gönder
                 </button>
@@ -103,9 +118,9 @@ require_once __DIR__ . '/includes/header.php';
         </div>
 
         <!-- Gelen / Giden Canlı Mesaj Kutusu -->
-        <div id="room-chat-log" style="background:#0A192F; padding:14px 24px; border-top:1px solid rgba(255,255,255,0.08); font-size:0.88rem; color:#E2E8F0; max-height:120px; overflow-y:auto;">
+        <div id="room-chat-log" role="log" aria-live="polite" style="background:#0A192F; padding:14px 24px; border-top:1px solid rgba(255,255,255,0.08); font-size:0.88rem; color:#E2E8F0; max-height:150px; overflow-y:auto;">
             <div style="color:#00C4CC; margin-bottom:4px;">
-                <strong>[Sistem]:</strong> Odaya başarıyla bağlandınız. Kameranızı açarak tercümanımızla iletişime başlayabilirsiniz.
+                <strong>[Sistem]:</strong> Odaya bağlandınız. Kameranızı test edebilir veya yazılı sorunuzu iletebilirsiniz. Canlı tercüman görüşmesi için randevu oluşturmayı unutmayın.
             </div>
         </div>
 
@@ -115,11 +130,11 @@ require_once __DIR__ . '/includes/header.php';
 <script>
 let localStream = null;
 let isCamActive = false;
-let isMicActive = true;
+let isMicActive = false;
 
 function startWebcam() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert('Tarayıcınız kamera erişimini desteklemiyor veya izin verilmedi.');
+        logRoomMessage('Tarayıcınız kamera/mikrofon erişimini desteklemiyor.', 'system');
         return;
     }
 
@@ -129,18 +144,23 @@ function startWebcam() {
             const videoEl = document.getElementById('user-webcam');
             const placeholder = document.getElementById('camera-placeholder');
             const btnCam = document.getElementById('btn-toggle-cam');
+            const btnMic = document.getElementById('btn-toggle-mic');
 
             videoEl.srcObject = stream;
             videoEl.style.display = 'block';
             placeholder.style.display = 'none';
             isCamActive = true;
-            btnCam.innerText = '📹 Kamera: Açık';
-            btnCam.style.background = '#10B981';
+            isMicActive = true;
 
-            logRoomMessage('Kameranız aktif edildi, tercümanımız sizi görüntülüyor.', 'system');
+            btnCam.textContent = '📹 Kamera: Açık';
+            btnCam.style.background = '#10B981';
+            btnMic.textContent = '🎤 Mikrofon: Açık';
+            btnMic.style.background = '#10B981';
+
+            logRoomMessage('Kameranız ve mikrofonunuz aktif edildi.', 'system');
         })
         .catch(err => {
-            alert('Kamera açılamadı: ' + err.message);
+            logRoomMessage('Kamera açılamadı: ' + err.message, 'system');
         });
 }
 
@@ -154,7 +174,7 @@ function toggleWebcam() {
         videoTrack.enabled = !videoTrack.enabled;
         isCamActive = videoTrack.enabled;
         const btnCam = document.getElementById('btn-toggle-cam');
-        btnCam.innerText = isCamActive ? '📹 Kamera: Açık' : '📹 Kamera: Kapalı';
+        btnCam.textContent = isCamActive ? '📹 Kamera: Açık' : '📹 Kamera: Kapalı';
         btnCam.style.background = isCamActive ? '#10B981' : 'rgba(255,255,255,0.12)';
         document.getElementById('user-webcam').style.display = isCamActive ? 'block' : 'none';
         document.getElementById('camera-placeholder').style.display = isCamActive ? 'none' : 'block';
@@ -162,14 +182,25 @@ function toggleWebcam() {
 }
 
 function toggleMic() {
-    if (!localStream) return;
+    if (!localStream) {
+        startWebcam();
+        return;
+    }
     const audioTrack = localStream.getAudioTracks()[0];
     if (audioTrack) {
         audioTrack.enabled = !audioTrack.enabled;
         isMicActive = audioTrack.enabled;
         const btnMic = document.getElementById('btn-toggle-mic');
-        btnMic.innerText = isMicActive ? '🎤 Mikrofon: Açık' : '🎤 Mikrofon: Kapalı';
-        btnMic.style.background = isMicActive ? 'rgba(255,255,255,0.12)' : '#EF4444';
+        btnMic.textContent = isMicActive ? '🎤 Mikrofon: Açık' : '🎤 Mikrofon: Kapalı';
+        btnMic.style.background = isMicActive ? '#10B981' : '#EF4444';
+    }
+}
+
+function sendQuickMessage(presetText) {
+    const input = document.getElementById('room-text-input');
+    if (input) {
+        input.value = presetText;
+        sendRoomMessage();
     }
 }
 
@@ -182,10 +213,9 @@ function sendRoomMessage() {
     input.value = '';
     logRoomMessage('Siz: ' + text, 'user');
 
-    // Tercüman simülasyon yanıtı
     setTimeout(() => {
-        logRoomMessage('Tercüman Selin Y.: Mesajınızı aldım, akıllı baston kullanımıyla ilgili işaret diliyle detayları aktarıyorum.', 'translator');
-    }, 1500);
+        logRoomMessage('HeroVibes Destek: "' + text + '" konulu mesajınız not alındı. Birebir görüntülü işaret dili tercüman bağlantısı için lütfen İletişim sayfasından randevu saati seçiniz veya e.hanars21@gmail.com / aziynetlidya@gmail.com üzerinden bize ulaşınız.', 'translator');
+    }, 800);
 }
 
 function logRoomMessage(text, sender) {
@@ -193,30 +223,29 @@ function logRoomMessage(text, sender) {
     if (!log) return;
     const msg = document.createElement('div');
     msg.style.marginBottom = '6px';
+
     if (sender === 'user') {
         msg.style.color = '#FFFFFF';
-        msg.innerHTML = `<strong>👤 ${text}</strong>`;
+        const strong = document.createElement('strong');
+        strong.textContent = '👤 ' + text;
+        msg.appendChild(strong);
     } else if (sender === 'translator') {
         msg.style.color = '#00C4CC';
-        msg.innerHTML = `<strong>🤟 ${text}</strong>`;
+        const strong = document.createElement('strong');
+        strong.textContent = '🤟 ' + text;
+        msg.appendChild(strong);
     } else {
         msg.style.color = '#94A3B8';
-        msg.innerHTML = `<em>${text}</em>`;
+        const em = document.createElement('em');
+        em.textContent = text;
+        msg.appendChild(em);
     }
     log.appendChild(msg);
     log.scrollTop = log.scrollHeight;
 }
 
-function showQuickSigns() {
-    const text = prompt('Tercümana hızlıca iletmek istediğiniz soru veya ürün adını yazınız:', 'Akıllı Baston kutu içeriği hakkında bilgi almak istiyorum.');
-    if (text) {
-        document.getElementById('room-text-input').value = text;
-        sendRoomMessage();
-    }
-}
-
 function endCall() {
-    if (confirm('Görüşmeyi sonlandırmak istediğinize emin misiniz?')) {
+    if (confirm('Görüşme odasından ayrılmak istediğinize emin misiniz?')) {
         if (localStream) {
             localStream.getTracks().forEach(track => track.stop());
         }
@@ -224,8 +253,7 @@ function endCall() {
     }
 }
 
-// Geri Sayım Sayacı
-let timeLeft = 29 * 60 + 45;
+let timeLeft = 30 * 60;
 setInterval(() => {
     if (timeLeft > 0) {
         timeLeft--;
@@ -233,7 +261,7 @@ setInterval(() => {
         const s = timeLeft % 60;
         const timerEl = document.getElementById('call-timer');
         if (timerEl) {
-            timerEl.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            timerEl.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
         }
     }
 }, 1000);

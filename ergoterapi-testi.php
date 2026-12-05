@@ -2,6 +2,20 @@
 $page_title = "Klinik Ergoterapi İhtiyaç Testi | HeroVibes";
 $active_page = "test";
 require_once __DIR__ . '/includes/header.php';
+
+// Veritabanından güncel fiyat ve görselleri eşleştirmek için kataloğu al
+$katalog_haritasi = [];
+if (function_exists('get_tum_urunler')) {
+    foreach (get_tum_urunler() as $u) {
+        $katalog_haritasi[(int)$u['id']] = [
+            'id' => (int)$u['id'],
+            'title' => $u['baslik'],
+            'price' => (float)$u['fiyat'],
+            'img' => $u['resim'],
+            'cat' => $u['kategori']
+        ];
+    }
+}
 ?>
 
 <div class="container section-padding">
@@ -9,13 +23,13 @@ require_once __DIR__ . '/includes/header.php';
         <span class="section-badge">KLİNİK ERGOTERAPİ SİHİRBAZI</span>
         <h1 class="section-title">Hangi Engelsiz Yaşam Ürünü Size Uygun?</h1>
         <p class="section-subtitle">
-            Uzm. Ergoterapist Ziynet Lidya Akbal rehberliğinde geliştirilen 4 adımlı klinik ihtiyaç testi; yaşadığınız kısıtlılıkları ve ev içi ergonomi ihtiyaçlarınızı analiz ederek size en uygun kişisel bağımsız yaşam reçetesini belirler.
+            Uzm. Ergoterapist Ziynet Lidya Akbal rehberliğinde geliştirilen 4 adımlı klinik ihtiyaç testi; yaşadığınız kısıtlılıkları, durumun şiddetini ve kullanıcı profilinizi analiz ederek size özel kişisel bağımsız yaşam reçetesini belirler.
         </p>
     </div>
 
     <!-- Sihirbaz Ana Kutusu -->
     <div style="max-width:880px; margin:0 auto; background:#FFFFFF; border-radius:24px; border:1px solid #E2E8F0; padding:40px; box-shadow:var(--shadow-md);" id="wizard-container-box">
-        
+
         <!-- 4 Adımlı İlerleme Çubuğu -->
         <div style="display:flex; justify-content:space-between; margin-bottom:32px; position:relative; gap:8px;" id="wizard-progress-bar">
             <div style="flex:1; text-align:center;">
@@ -36,9 +50,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
         </div>
 
-        <!-- ============================================================== -->
-        <!-- 1. ADIM: TEMEL DESTEK ALANI (6 KAPSAMLI ALAN) -->
-        <!-- ============================================================== -->
+        <!-- 1. ADIM: TEMEL DESTEK ALANI -->
         <div id="wizard-step-1" class="wizard-step-pane">
             <h3 style="font-size:1.35rem; font-weight:800; color:#0A192F; margin-bottom:8px; text-align:center;">
                 1. Temel Destek İhtiyacınız Hangi Yaşam Alanında?
@@ -93,9 +105,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
         </div>
 
-        <!-- ============================================================== -->
-        <!-- 2. ADIM: SPESİFİK GÜNLÜK YAŞAM ZORLUĞU (DİNAMİK) -->
-        <!-- ============================================================== -->
+        <!-- 2. ADIM: SPESİFİK GÜNLÜK YAŞAM ZORLUĞU -->
         <div id="wizard-step-2" class="wizard-step-pane" style="display:none;">
             <h3 style="font-size:1.35rem; font-weight:800; color:#0A192F; margin-bottom:8px; text-align:center;">
                 2. Günlük Rutinlerde En Çok Hangi Durum Zorluk Çıkarıyor?
@@ -104,9 +114,7 @@ require_once __DIR__ . '/includes/header.php';
                 Seçtiğiniz alana göre en belirgin günlük yaşam kısıtlılığını işaretleyiniz.
             </p>
 
-            <div id="step-2-options-container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
-                <!-- Dinamik Javascript Tarafından Doldurulur -->
-            </div>
+            <div id="step-2-options-container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px;"></div>
 
             <div style="margin-top:28px; display:flex; justify-content:flex-start;">
                 <button type="button" onclick="goToStep(1)" class="btn btn-outline-light" style="color:#0A192F; background:#F1F5F9; border-color:#CBD5E1; padding:10px 20px;">
@@ -115,9 +123,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
         </div>
 
-        <!-- ============================================================== -->
-        <!-- 3. ADIM: İHTİYAÇ ŞİDDETİ VE YAŞAM ORTAMI -->
-        <!-- ============================================================== -->
+        <!-- 3. ADIM: İHTİYAÇ ŞİDDETİ -->
         <div id="wizard-step-3" class="wizard-step-pane" style="display:none;">
             <h3 style="font-size:1.35rem; font-weight:800; color:#0A192F; margin-bottom:8px; text-align:center;">
                 3. Bu Zorluk Yaşamınızı Ne Derece Etkiliyor?
@@ -157,9 +163,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
         </div>
 
-        <!-- ============================================================== -->
         <!-- 4. ADIM: HEDEF KULLANICI PROFİLİ -->
-        <!-- ============================================================== -->
         <div id="wizard-step-4" class="wizard-step-pane" style="display:none;">
             <h3 style="font-size:1.35rem; font-weight:800; color:#0A192F; margin-bottom:8px; text-align:center;">
                 4. Bu Çözüm Paketi Kimin İçin Temin Ediliyor?
@@ -206,11 +210,8 @@ require_once __DIR__ . '/includes/header.php';
             </div>
         </div>
 
-        <!-- ============================================================== -->
-        <!-- 5. DETAYLI SONUÇ RAPORU (KLİNİK REÇETE VE TAVSİYELER) -->
-        <!-- ============================================================== -->
+        <!-- 5. DETAYLI SONUÇ RAPORU -->
         <div id="wizard-result" style="display:none;">
-            <!-- Rapor Üst Başlık -->
             <div style="text-align:center; margin-bottom:28px;">
                 <div style="width:70px; height:70px; border-radius:50%; background:#E0F9FA; border:2px solid #00C4CC; color:#0A192F; font-size:2.2rem; display:inline-flex; align-items:center; justify-content:center; margin-bottom:12px;">
                     🩺
@@ -221,10 +222,11 @@ require_once __DIR__ . '/includes/header.php';
                 <div style="font-size:0.9rem; color:#64748B;">
                     Rapor Kodu: <strong id="report-code" style="color:var(--accent-hover);">HV-TEST-942</strong> &bull; Tarih: <?= date('d.m.Y') ?>
                 </div>
+                <div id="report-meta-badges" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:12px;"></div>
             </div>
 
             <!-- Uzman Ergoterapist Klinik Notu -->
-            <div style="background:#F8FAFC; border:2px solid #00C4CC; border-radius:16px; padding:24px; margin-bottom:28px;">
+            <div style="background:#F8FAFC; border:2px solid #00C4CC; border-radius:16px; padding:24px; margin-bottom:24px;">
                 <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
                     <span style="font-size:1.5rem;">👩‍⚕️</span>
                     <div>
@@ -232,9 +234,8 @@ require_once __DIR__ . '/includes/header.php';
                         <span style="display:block; font-size:0.8rem; color:#64748B;">HeroVibes Klinik Danışma Kurulu Başkanı</span>
                     </div>
                 </div>
-                <p id="result-doc-analysis" style="font-size:0.95rem; color:#1E293B; line-height:1.7; margin:0;">
-                    <!-- Dinamik Analiz Metni -->
-                </p>
+                <p id="result-doc-analysis" style="font-size:0.95rem; color:#1E293B; line-height:1.7; margin:0 0 12px;"></p>
+                <p id="result-personal-note" style="font-size:0.9rem; color:#0F172A; background:#E0F9FA; border-left:4px solid #00C4CC; padding:12px 14px; border-radius:8px; line-height:1.6; margin:0;"></p>
             </div>
 
             <!-- Ev İçi Yaşam ve Ergonomi Tavsiyeleri -->
@@ -242,9 +243,7 @@ require_once __DIR__ . '/includes/header.php';
                 <h4 style="color:#1E40AF; font-size:1.1rem; font-weight:800; margin:0 0 12px; display:flex; align-items:center; gap:8px;">
                     <span>💡</span> Yaşam Alanınız İçin Altın Ergoterapi Tavsiyeleri:
                 </h4>
-                <ul id="result-tips-list" style="margin:0 0 0 20px; padding:0; line-height:1.7; font-size:0.92rem; color:#1E3A8A;">
-                    <!-- Dinamik Tavsiyeler -->
-                </ul>
+                <ul id="result-tips-list" style="margin:0 0 0 20px; padding:0; line-height:1.7; font-size:0.92rem; color:#1E3A8A;"></ul>
             </div>
 
             <!-- Önerilen Kişisel Bağımsız Yaşam Paketi -->
@@ -258,9 +257,7 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
                 </div>
 
-                <div id="result-products-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px;">
-                    <!-- Dinamik Ürün Kartları -->
-                </div>
+                <div id="result-products-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px;"></div>
             </div>
 
             <!-- Eylemler ve Özellikler Buton Barı -->
@@ -269,6 +266,9 @@ require_once __DIR__ . '/includes/header.php';
                     <button type="button" onclick="addAllRecommendedToCart()" class="btn btn-accent" style="padding:12px 24px; font-size:1rem; font-weight:700;">
                         🛒 Tüm Paketi Sepete Ekle
                     </button>
+                    <a id="btn-bagis-yonlendir" href="askida-urun.php" class="btn btn-outline-light" style="display:none; padding:12px 20px; font-size:0.92rem; color:#0A192F; border:2px solid #10B981; background:#ECFDF5;">
+                        🤝 Askıda Ürün Havuzuna Bağışla
+                    </a>
                     <button type="button" onclick="askHeroAIAboutReport()" class="btn btn-outline-light" style="padding:12px 20px; font-size:0.92rem; color:#0A192F; border:2px solid #00C4CC; background:#FFFFFF;">
                         🤖 Bu Raporu HeroAI'a Sor
                     </button>
@@ -330,197 +330,87 @@ require_once __DIR__ . '/includes/header.php';
 </style>
 
 <script>
+const liveCatalogMap = <?= json_encode($katalog_haritasi, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+
 let currentStep = 1;
 let selectedArea = '';
 let selectedDifficulty = '';
+let selectedDifficultyTitle = '';
 let selectedSeverity = '';
 let selectedProfile = '';
 let recommendedProducts = [];
 
-// 2. Adım Seçenek Veritabanı (6 Kategori x 3-4 Senaryo)
 const step2Database = {
     'gorme': [
-        {
-            key: 'sokak_baston',
-            icon: '🦯',
-            title: 'Sokakta Yürürken Baş ve Göğüs Hizası Engeller',
-            desc: 'Yürürken ağaç dalları, sokak tabelaları ve çukurları algılayamama korkusu'
-        },
-        {
-            key: 'mutfak_sivi',
-            icon: '☕',
-            title: 'Sıvı Doldururken Taşma ve Yanma Tehlikesi',
-            desc: 'Sıcak çay veya su koyarken bardağı taşırıp yanma tehlikesi yaşama'
-        },
-        {
-            key: 'okuma_buyutec',
-            icon: '🔍',
-            title: 'İlaç Prospektüsü ve Kitap Okuma Güçlüğü',
-            desc: 'Az gören veya sarı nokta nedeniyle küçük yazıları ve faturaları okuyamama'
-        },
-        {
-            key: 'renk_tanima',
-            icon: '🎨',
-            title: 'Renkleri ve Işık Tonlarını Ayırt Edememe',
-            desc: 'Kıyafet kombini yaparken veya odadaki ışığın açık kaldığını anlamada güçlük'
-        }
+        { key: 'sokak_baston', icon: '🦯', title: 'Sokakta Yürürken Baş ve Göğüs Hizası Engeller', desc: 'Yürürken ağaç dalları, sokak tabelaları ve çukurları algılayamama korkusu' },
+        { key: 'mutfak_sivi', icon: '☕', title: 'Sıvı Doldururken Taşma ve Yanma Tehlikesi', desc: 'Sıcak çay veya su koyarken bardağı taşırıp yanma tehlikesi yaşama' },
+        { key: 'okuma_buyutec', icon: '🔍', title: 'İlaç Prospektüsü ve Kitap Okuma Güçlüğü', desc: 'Az gören veya sarı nokta nedeniyle küçük yazıları ve faturaları okuyamama' },
+        { key: 'renk_tanima', icon: '🎨', title: 'Renkleri ve Işık Tonlarını Ayırt Edememe', desc: 'Kıyafet kombini yaparken veya odadaki ışığın açık kaldığını anlamada güçlük' }
     ],
     'isitme': [
-        {
-            key: 'kapi_alarm',
-            icon: '🔔',
-            title: 'Kapı Zili ve Yangın / Duman Alarmını Duyamama',
-            desc: 'Evde tek başınayken misafir geldiğinde veya acil durumda sesi fark edememe'
-        },
-        {
-            key: 'yastik_uyku',
-            icon: '⏰',
-            title: 'Sabahları Alarm Sesine Uyanamama',
-            desc: 'İşitme cihazı gece çıkarıldığında standart sesli alarmların işe yaramaması'
-        },
-        {
-            key: 'kemik_iletisim',
-            icon: '🎧',
-            title: 'Kulak Kanalını Kapatmadan Güvenli İletişim',
-            desc: 'Müzik veya telefon dinlerken sokaktaki korna seslerini kaybetmeme ihtiyacı'
-        },
-        {
-            key: 'bebek_takip',
-            icon: '👶',
-            title: 'Bebek Ağlamasını veya Diğer Oda Seslerini Algılama',
-            desc: 'Titreşimli ve ışıklı haptik alıcılarla bebeği veya bakıma muhtaç kişiyi izleme'
-        }
+        { key: 'kapi_alarm', icon: '🔔', title: 'Kapı Zili ve Yangın / Duman Alarmını Duyamama', desc: 'Evde tek başınayken misafir geldiğinde veya acil durumda sesi fark edememe' },
+        { key: 'yastik_uyku', icon: '⏰', title: 'Sabahları Alarm Sesine Uyanamama', desc: 'İşitme cihazı gece çıkarıldığında standart sesli alarmların işe yaramaması' },
+        { key: 'kemik_iletisim', icon: '🎧', title: 'Kulak Kanalını Kapatmadan Güvenli İletişim', desc: 'Müzik veya telefon dinlerken sokaktaki korna seslerini kaybetmeme ihtiyacı' },
+        { key: 'bebek_takip', icon: '👶', title: 'Bebek Ağlamasını veya Diğer Oda Seslerini Algılama', desc: 'Titreşimli ve ışıklı haptik alıcılarla bebeği veya bakıma muhtaç kişiyi izleme' }
     ],
     'titreme': [
-        {
-            key: 'kasik_dokulme',
-            icon: '🥣',
-            title: 'Yemek Yerken Çorba ve Sulu Gıdaların Dökülmesi',
-            desc: 'Parkinson veya el titremesi nedeniyle bir başkasının yardımına ihtiyaç duyma'
-        },
-        {
-            key: 'tek_el_mutfak',
-            icon: '🔪',
-            title: 'İnme / Felç Sonrası Tek Elle Mutfak Hazırlığı',
-            desc: 'Tek elle sebze soyma, ekmek dilimleme ve yemek yapmada tezgaha sabitleme ihtiyacı'
-        },
-        {
-            key: 'dugme_ilikleme',
-            icon: '👔',
-            title: 'Gömlek Düğmesi İlikleme ve Fermuar Çekme',
-            desc: 'Parmak titremesi veya ince motor güçsüzlüğü yüzünden tek başına giyinememe'
-        },
-        {
-            key: 'corap_ayakkabi',
-            icon: '🧦',
-            title: 'Eğilmeden Çorap ve Ayakkabı Giyme',
-            desc: 'Denge bozulmadan ve kalça/bel omurgasına yük bindirmeden giyinme'
-        }
+        { key: 'kasik_dokulme', icon: '🥣', title: 'Yemek Yerken Çorba ve Sulu Gıdaların Dökülmesi', desc: 'Parkinson veya el titremesi nedeniyle bir başkasının yardımına ihtiyaç duyma' },
+        { key: 'tek_el_mutfak', icon: '🔪', title: 'İnme / Felç Sonrası Tek Elle Mutfak Hazırlığı', desc: 'Tek elle sebze soyma, ekmek dilimleme ve yemek yapmada tezgaha sabitleme ihtiyacı' },
+        { key: 'dugme_ilikleme', icon: '👔', title: 'Gömlek Düğmesi İlikleme ve Fermuar Çekme', desc: 'Parmak titremesi veya ince motor güçsüzlüğü yüzünden tek başına giyinememe' },
+        { key: 'corap_ayakkabi', icon: '🧦', title: 'Eğilmeden Çorap ve Ayakkabı Giyme', desc: 'Denge bozulmadan ve kalça/bel omurgasına yük bindirmeden giyinme' }
     ],
     'artrit': [
-        {
-            key: 'kavanoz_kapak',
-            icon: '🥫',
-            title: 'Kavanoz ve Şişe Kapaklarını Çevirememe',
-            desc: 'Parmak eklemlerinde güçsüzlük ve kireçlenme ağrısı nedeniyle kapak açamama'
-        },
-        {
-            key: 'parmak_tutukluk',
-            icon: '🧤',
-            title: 'Sabah Tutukluğu ve Parmak Eklem Şişlikleri',
-            desc: 'Romatoid artrit nedeniyle gün içinde el ve parmaklarda sızı ve ödem hissi'
-        },
-        {
-            key: 'l_bicak',
-            icon: '🥩',
-            title: 'Bileği Bükmeden Dik Açıyla Ekmek/Sebze Kesme',
-            desc: 'Standart bıçakların bilek eklemine baskı yapması sonucu kesim yapamama'
-        },
-        {
-            key: 'karpal_bilek',
-            icon: '💻',
-            title: 'Bilgisayar Başında Bilek Uyuşması ve Tendinit',
-            desc: 'Klavye ve fare kullanımında median sinir sıkışması ve parmak karıncalanması'
-        }
+        { key: 'kavanoz_kapak', icon: '🥫', title: 'Kavanoz ve Şişe Kapaklarını Çevirememe', desc: 'Parmak eklemlerinde güçsüzlük ve kireçlenme ağrısı nedeniyle kapak açamama' },
+        { key: 'parmak_tutukluk', icon: '🧤', title: 'Sabah Tutukluğu ve Parmak Eklem Şişlikleri', desc: 'Romatoid artrit nedeniyle gün içinde el ve parmaklarda sızı ve ödem hissi' },
+        { key: 'l_bicak', icon: '🥩', title: 'Bileği Bükmeden Dik Açıyla Ekmek/Sebze Kesme', desc: 'Standart bıçakların bilek eklemine baskı yapması sonucu kesim yapamama' },
+        { key: 'karpal_bilek', icon: '💻', title: 'Bilgisayar Başında Bilek Uyuşması ve Tendinit', desc: 'Klavye ve fare kullanımında median sinir sıkışması ve parmak karıncalanması' }
     ],
     'denge': [
-        {
-            key: 'banyo_kayma',
-            icon: '🚿',
-            title: 'Banyoda ve Duşta Kayıp Düşme Tehlikesi',
-            desc: 'Fayans zemin üzerinde ayakta dururken baş dönmesi ve kayma korkusu'
-        },
-        {
-            key: 'klozet_kalkis',
-            icon: '🚽',
-            title: 'Klozetten Kalkarken Dizlerde Şiddetli Güçsüzlük',
-            desc: 'Diz kireçlenmesi veya kalça protezi nedeniyle oturup kalkmada zorlanma'
-        },
-        {
-            key: 'koridor_isik',
-            icon: '💡',
-            title: 'Gece Tuvalete Giderken Eşik ve Basamaklara Takılma',
-            desc: 'Karanlıkta elektrik düğmesini aramadan otomatik aydınlatma ihtiyacı'
-        },
-        {
-            key: 'uzanma_masa',
-            icon: '🗄️',
-            title: 'Yere Eğilmeden veya Raflara Uzanmadan Eşya Alma',
-            desc: 'Yere dökülen eşyaları veya yüksekteki nesneleri 360 derece maşayla alma'
-        }
+        { key: 'banyo_kayma', icon: '🚿', title: 'Banyoda ve Duşta Kayıp Düşme Tehlikesi', desc: 'Fayans zemin üzerinde ayakta dururken baş dönmesi ve kayma korkusu' },
+        { key: 'klozet_kalkis', icon: '🚽', title: 'Klozetten Kalkarken Dizlerde Şiddetli Güçsüzlük', desc: 'Diz kireçlenmesi veya kalça protezi nedeniyle oturup kalkmada zorlanma' },
+        { key: 'koridor_isik', icon: '💡', title: 'Gece Tuvalete Giderken Eşik ve Basamaklara Takılma', desc: 'Karanlıkta elektrik düğmesini aramadan otomatik aydınlatma ihtiyacı' },
+        { key: 'uzanma_masa', icon: '🗄️', title: 'Yere Eğilmeden veya Raflara Uzanmadan Eşya Alma', desc: 'Yere dökülen eşyaları veya yüksekteki nesneleri 360 derece maşayla alma' }
     ],
     'saglik': [
-        {
-            key: 'ilac_unutma',
-            icon: '⏰',
-            title: 'İlaç Saatlerini Karıştırma veya Çift Doz Tehlikesi',
-            desc: 'Alzheimer veya yaşlılıkta doğru ilacı doğru saatte sesli uyarıyla alma ihtiyacı'
-        },
-        {
-            key: 'tansiyon_seker_sesli',
-            icon: '🩺',
-            title: 'Tansiyon ve Kan Şekerini Tek Başına Ölçememe',
-            desc: 'Küçük ekranlı medikal cihazları okuyamayıp Türkçe sesli söylenmesini isteme'
-        },
-        {
-            key: 'disleksi_odak',
-            icon: '📖',
-            title: 'Disleksi, Satır Kayması ve Dikkat Dağınıklığı',
-            desc: 'Kitap okurken satırları kaybetme, odaklanamama ve el yazısında çabuk yorulma'
-        },
-        {
-            key: 'ilac_bolme_ezme',
-            icon: '💊',
-            title: 'Büyük Hapları Bölme ve Toz Haline Getirme',
-            desc: 'Yutma güçlüğü çeken hastalar için hapı elle kırmadan güvenle ezme'
-        }
+        { key: 'ilac_unutma', icon: '⏰', title: 'İlaç Saatlerini Karıştırma veya Çift Doz Tehlikesi', desc: 'Alzheimer veya yaşlılıkta doğru ilacı doğru saatte sesli uyarıyla alma ihtiyacı' },
+        { key: 'tansiyon_seker_sesli', icon: '🩺', title: 'Tansiyon ve Kan Şekerini Tek Başına Ölçememe', desc: 'Küçük ekranlı medikal cihazları okuyamayıp Türkçe sesli söylenmesini isteme' },
+        { key: 'disleksi_odak', icon: '📖', title: 'Disleksi, Satır Kayması ve Dikkat Dağınıklığı', desc: 'Kitap okurken satırları kaybetme, odaklanamama ve el yazısında çabuk yorulma' },
+        { key: 'ilac_bolme_ezme', icon: '💊', title: 'Büyük Hapları Bölme ve Toz Haline Getirme', desc: 'Yutma güçlüğü çeken hastalar için hapı elle kırmadan güvenle ezme' }
     ]
 };
+
+function formatTL(val) {
+    return Number(val).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+}
+
+function hydrateProduct(fallbackProd) {
+    if (liveCatalogMap && liveCatalogMap[fallbackProd.id]) {
+        return liveCatalogMap[fallbackProd.id];
+    }
+    return fallbackProd;
+}
 
 function selectStep1(area) {
     selectedArea = area;
     const container = document.getElementById('step-2-options-container');
     const options = step2Database[area] || [];
 
-    let html = '';
+    container.innerHTML = '';
     options.forEach(opt => {
-        html += `
-            <button type="button" onclick="selectStep2('${opt.key}')" class="wizard-option-btn">
-                <span style="font-size:2.2rem;">${opt.icon}</span>
-                <div>
-                    <strong>${opt.title}</strong>
-                    <p>${opt.desc}</p>
-                </div>
-            </button>
-        `;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wizard-option-btn';
+        btn.onclick = () => selectStep2(opt.key, opt.title);
+        btn.innerHTML = `<span style="font-size:2.2rem;">${opt.icon}</span><div><strong>${opt.title}</strong><p>${opt.desc}</p></div>`;
+        container.appendChild(btn);
     });
 
-    container.innerHTML = html;
     goToStep(2);
 }
 
-function selectStep2(difficulty) {
-    selectedDifficulty = difficulty;
+function selectStep2(difficultyKey, difficultyTitle) {
+    selectedDifficulty = difficultyKey;
+    selectedDifficultyTitle = difficultyTitle || '';
     goToStep(3);
 }
 
@@ -534,7 +424,7 @@ function goToStep(step) {
     for (let i = 1; i <= 4; i++) {
         const pane = document.getElementById('wizard-step-' + i);
         if (pane) pane.style.display = i === step ? 'block' : 'none';
-        
+
         const dot = document.getElementById('step-dot-' + i);
         if (dot) {
             if (i <= step) dot.classList.add('active');
@@ -554,15 +444,14 @@ function finalizeWizard(profile) {
     resultBox.style.display = 'block';
 
     const randCode = 'HV-TEST-' + Math.floor(100 + Math.random() * 900);
-    document.getElementById('report-code').innerText = randCode;
+    document.getElementById('report-code').textContent = randCode;
 
-    // Ergoterapi Reçete ve Ürün Eşleştirme Motoru
     let analysis = '';
     let tips = [];
     let prods = [];
 
-    if (selectedArea === 'titreme' || selectedDifficulty.includes('kasik')) {
-        analysis = "Yapılan ergoterapi analizi doğrultusunda; el titremesi (tremor) ve Parkinson gibi nörolojik durumlarda en kritik hedef, dökülme kaygısını ortadan kaldırarak beslenme bağımsızlığını yeniden inşa etmektir. Jiroskopik mikro-dengeleme motoru ve ağırlıklı kaydırmaz mutfak gereçleri titreme genliğini %85 sönümler.";
+    if (selectedArea === 'titreme') {
+        analysis = "Yapılan ergoterapi analizi doğrultusunda; el titremesi (tremor), inme sonrası motor kısıtlılık ve Parkinson durumlarında en kritik hedef, dökülme kaygısını ortadan kaldırarak günlük yaşam bağımsızlığını yeniden inşa etmektir. Jiroskopik mikro-dengeleme motoru ve ağırlıklı kaydırmaz mutfak gereçleri titreme genliğini %85 sönümler.";
         tips = [
             "Yemek yerken ön kolunuzu geniş bir masaya dayayarak gövdenizden mekanik destek alın.",
             "Hafif plastik eşyalar yerine silikon vakum tabanlı ağır seramik tabaklar tercih edin.",
@@ -575,7 +464,7 @@ function finalizeWizard(profile) {
             { id: 30, title: 'Güçlendirilmiş Silikon Vakum Tabanlı Derin Yemek Tabağı', price: 135.00, img: 'assets/images/ergonomik-mutfak-seti.jpg', cat: 'Günlük Yaşam' },
             { id: 31, title: 'Çift Kulplu ve Dökülme Önleyici Açılı İçecek Kupası', price: 120.00, img: 'assets/images/hero-banner.jpg', cat: 'Günlük Yaşam' }
         ];
-    } else if (selectedArea === 'artrit' || selectedDifficulty.includes('kavanoz') || selectedDifficulty.includes('parmak')) {
+    } else if (selectedArea === 'artrit') {
         analysis = "Eklem kireçlenmesi (osteoartrit) ve romatizmada parmak uçlarıyla aşırı güç uygulamak eklem deformasyonunu hızlandırır. Ergoterapide 'Eklem Koruma İlkeleri' geçerlidir: Kaldıraç kuvvetinden faydalanan tırtıl açacaklar ve dik açılı L tipi bıçaklar parmak eklemlerine binen yükü 4 kat azaltır.";
         tips = [
             "Kavanoz veya şişe açarken parmak uçlarını değil, avuç içi ve kaldıraçlı tırtıl açacakları kullanın.",
@@ -590,7 +479,7 @@ function finalizeWizard(profile) {
             { id: 35, title: 'Kesilebilir Yüksek Tutunmalı Çok Amaçlı Kaydırmaz Rulo Mat', price: 95.00, img: 'assets/images/hero-banner.jpg', cat: 'Günlük Yaşam' }
         ];
     } else if (selectedArea === 'gorme') {
-        analysis = "Görme kısıtlılığında temel ergoterapi ilkesi; eksik olan görsel algıyı işitsel ve dokunsal (Braille & haptik titreşim) uyarıcılarla ikame etmektir. 2 metre ultrasonik akıllı baston ve sesli sıvı sensörü kentte ve evde %100 güvenlik sağlar.";
+        analysis = "Görme kısıtlılığında temel ergoterapi ilkesi; eksik olan görsel algıyı işitsel ve dokunsal (Braille & haptik titreşim) uyarıcılarla ikame etmektir. 2 metre ultrasonik akıllı baston ve sesli sıvı sensörü kentte ve evde güvenli hareket kabiliyeti sağlar.";
         tips = [
             "Sıcak çay ve su doldururken bardağın kenarına sıvı seviye sensörü takarak taşma yanıklarını önleyin.",
             "Ultrasonik akıllı baston sadece yerdeki çukurları değil, göğüs ve baş hizasındaki tabelaları da haber verir.",
@@ -618,7 +507,7 @@ function finalizeWizard(profile) {
             { id: 15, title: 'Yüksek Parlaklıkta Strobe LED Görsel Duman ve Yangın Alarmı', price: 580.00, img: 'assets/images/hero-banner.jpg', cat: 'İşitme Desteği' }
         ];
     } else if (selectedArea === 'denge') {
-        analysis = "İleri yaşta ev içi düşmelerin %70'i banyoda gerçekleşir. Islak zemin vantuz paspasları, banyo sandalyesi ve çift kolçaklı klozet yükselticiler kalça kırığı ve kaza riskini neredeyse sıfıra indirir.";
+        analysis = "İleri yaşta ev içi düşmelerin %70'i banyoda gerçekleşir. Islak zemin vantuz paspasları, banyo sandalyesi ve çift kolçaklı klozet yükselticiler kalça kırığı ve kaza riskini büyük ölçüde azaltır.";
         tips = [
             "Duş alırken ayakta durmak yerine kaydırmaz ayaklı banyo sandalyesinde oturarak yıkanın.",
             "Klozet kenarına kolçaklı klozet yükseltici takarak diz eklemlerine binen yükü %60 azaltın.",
@@ -632,7 +521,7 @@ function finalizeWizard(profile) {
             { id: 45, title: 'Çift Destek Kolçaklı ve Güvenlik Kilitli Klozet Yükseltici', price: 540.00, img: 'assets/images/hero-banner.jpg', cat: 'Ev & Güvenlik' }
         ];
     } else {
-        analysis = "Düzenli ilaç takibi ve vital bulguların izlenmesi bağımsız yaşamın en temel direğidir. Türkçe sesli konuşan medikal aletler ve Braille kabartmalı kilitli ilaç kutuları yanlış doz alma veya unutma riskini tamamen sonlandırır.";
+        analysis = "Düzenli ilaç takibi ve vital bulguların izlenmesi bağımsız yaşamın en temel direğidir. Türkçe sesli konuşan medikal aletler ve Braille kabartmalı kilitli ilaç kutuları yanlış doz alma veya unutma riskini en aza indirir.";
         tips = [
             "İlaç saatlerinde Türkçe sesli hatırlatma yapan ve bölmesi yanan akıllı ilaç kutusu kullanın.",
             "Tansiyon ve kan şekerini ekrana bakmadan sesli okuyan akıllı medikal cihazlarla takip edin.",
@@ -647,40 +536,106 @@ function finalizeWizard(profile) {
         ];
     }
 
-    // Bilgileri DOM'a yaz
-    document.getElementById('result-doc-analysis').innerText = analysis;
+    // 2., 3. ve 4. adım seçimlerine göre raporu kişiselleştir
+    const severityLabels = {
+        hafif: 'Hafif Seviye (Önleyici)',
+        orta: 'Orta Seviye (Aktif Destek)',
+        ileri: 'İleri Seviye (Tam Bağımsızlık)'
+    };
+    const profileLabels = {
+        bireysel: 'Bireysel Kullanım',
+        yasli: 'Aile Büyüğü / Bakım',
+        cocuk: 'Öğrenci & Çocuk',
+        bagis: 'Askıda Ürün Bağışı'
+    };
 
-    let tipsHtml = '';
-    tips.forEach(t => { tipsHtml += `<li style="margin-bottom:6px;">${t}</li>`; });
-    document.getElementById('result-tips-list').innerHTML = tipsHtml;
+    const severityNotes = {
+        hafif: 'Önleyici seviye seçiminiz doğrultusunda; günlük yorgunluğu başlamadan önlemek için temel ergonomik desteklerle başlamanız yeterlidir.',
+        orta: 'Belirgin zorluk seviyesi seçiminiz nedeniyle; ağrı ve yorgunluğu azaltacak aktif destekleyici cihazları önceliklendirmeniz önerilir.',
+        ileri: 'İleri seviye bağımsızlık ihtiyacı doğrultusunda; tam güvenlik sağlayan set kullanımına ek olarak uzman ergoterapistimizle birebir görüşme planlamanız tavsiye edilir.'
+    };
+    const profileNotes = {
+        bireysel: 'Paketiniz kolay açılır kutu ve tek başına kurulum kılavuzuyla hazırlanır.',
+        yasli: 'Aile büyüğünüz için büyük puntolu/sesli kullanım kılavuzu ve Braille etiketli ambalaj desteği eklenir.',
+        cocuk: 'Okul ve ev rutinine uyumlu, dikkat ve ince motor gelişimini destekleyen rehber kartları dahil edilir.',
+        bagis: 'Bu çözümü doğrudan Askıda Ürün Havuzumuz üzerinden ilgili kategoriye bağışlayarak ihtiyaç sahibi bir bireye ücretsiz ulaştırabilirsiniz.'
+    };
 
-    recommendedProducts = prods;
-    let total = 0;
-    let prodsHtml = '';
+    const focusText = selectedDifficultyTitle ? `Öncelikli Zorluk: "${selectedDifficultyTitle}". ` : '';
+    document.getElementById('result-doc-analysis').textContent = analysis;
+    document.getElementById('result-personal-note').textContent = focusText + (severityNotes[selectedSeverity] || '') + ' ' + (profileNotes[selectedProfile] || '');
 
-    prods.forEach(p => {
-        total += p.price;
-        prodsHtml += `
-            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:16px; padding:18px; text-align:center; display:flex; flex-direction:column; justify-content:space-between; box-shadow:var(--shadow-sm);">
-                <div>
-                    <span style="font-size:0.75rem; background:#E0F9FA; color:#0A192F; font-weight:800; padding:2px 8px; border-radius:4px; display:inline-block; margin-bottom:8px;">✓ Ergoterapi Onaylı</span>
-                    <img src="${p.img}" alt="${p.title}" style="width:100%; height:130px; object-fit:cover; border-radius:10px; margin-bottom:10px;">
-                    <span style="font-size:0.75rem; color:#64748B; display:block; margin-bottom:4px;">${p.cat}</span>
-                    <h5 style="font-size:0.95rem; font-weight:800; color:#0A192F; margin:0 0 8px; min-height:42px; line-height:1.4;">${p.title}</h5>
-                </div>
-                <div>
-                    <strong style="color:var(--primary); font-size:1.15rem; display:block; margin:6px 0 10px;">${p.price.toFixed(2)} TL</strong>
-                    <button type="button" onclick="addToCart(${p.id}, '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.img}')" class="btn btn-accent" style="width:100%; font-size:0.85rem; padding:8px 12px; justify-content:center;">
-                        + Sepete Ekle
-                    </button>
-                </div>
-            </div>
-        `;
+    // Meta rozetleri
+    const badgesEl = document.getElementById('report-meta-badges');
+    badgesEl.innerHTML = '';
+    [severityLabels[selectedSeverity], profileLabels[selectedProfile]].forEach(lbl => {
+        if (!lbl) return;
+        const span = document.createElement('span');
+        span.style.cssText = 'background:#E0F9FA; color:#0A192F; font-size:0.78rem; font-weight:800; padding:4px 10px; border-radius:999px; border:1px solid #00C4CC;';
+        span.textContent = lbl;
+        badgesEl.appendChild(span);
     });
 
-    document.getElementById('result-products-grid').innerHTML = prodsHtml;
-    document.getElementById('package-total-price').innerText = total.toFixed(2) + ' TL';
+    const bagisBtn = document.getElementById('btn-bagis-yonlendir');
+    if (bagisBtn) {
+        bagisBtn.style.display = (selectedProfile === 'bagis') ? 'inline-flex' : 'none';
+    }
 
+    // Hafif seviyede ilk 2 ürünü, orta seviyede ilk 3 ürünü, ileri seviyede tüm 4 ürünü öner
+    let hydratedProds = prods.map(hydrateProduct);
+    if (selectedSeverity === 'hafif') {
+        hydratedProds = hydratedProds.slice(0, 2);
+    } else if (selectedSeverity === 'orta') {
+        hydratedProds = hydratedProds.slice(0, 3);
+    }
+
+    const tipsList = document.getElementById('result-tips-list');
+    tipsList.innerHTML = '';
+    tips.forEach(t => {
+        const li = document.createElement('li');
+        li.style.marginBottom = '6px';
+        li.textContent = t;
+        tipsList.appendChild(li);
+    });
+
+    recommendedProducts = hydratedProds;
+    let total = 0;
+    const grid = document.getElementById('result-products-grid');
+    grid.innerHTML = '';
+
+    hydratedProds.forEach(p => {
+        total += p.price;
+        const card = document.createElement('div');
+        card.style.cssText = 'background:#FFFFFF; border:1px solid #E2E8F0; border-radius:16px; padding:18px; text-align:center; display:flex; flex-direction:column; justify-content:space-between; box-shadow:var(--shadow-sm);';
+
+        const topDiv = document.createElement('div');
+        topDiv.innerHTML = `
+            <span style="font-size:0.75rem; background:#E0F9FA; color:#0A192F; font-weight:800; padding:2px 8px; border-radius:4px; display:inline-block; margin-bottom:8px;">✓ Ergoterapi Onaylı</span>
+            <img src="${p.img}" alt="${p.title.replace(/"/g, '&quot;')}" onerror="this.src='assets/images/hero-banner.jpg'" style="width:100%; height:130px; object-fit:cover; border-radius:10px; margin-bottom:10px;">
+            <span style="font-size:0.75rem; color:#64748B; display:block; margin-bottom:4px;">${p.cat}</span>
+            <h5 style="font-size:0.95rem; font-weight:800; color:#0A192F; margin:0 0 8px; min-height:42px; line-height:1.4;">${p.title}</h5>
+        `;
+
+        const bottomDiv = document.createElement('div');
+        const priceStrong = document.createElement('strong');
+        priceStrong.style.cssText = 'color:var(--primary); font-size:1.15rem; display:block; margin:6px 0 10px;';
+        priceStrong.textContent = formatTL(p.price);
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'btn btn-accent';
+        addBtn.style.cssText = 'width:100%; font-size:0.85rem; padding:8px 12px; justify-content:center;';
+        addBtn.textContent = '+ Sepete Ekle';
+        addBtn.onclick = () => addToCart(p.id, p.title, p.price, p.img);
+
+        bottomDiv.appendChild(priceStrong);
+        bottomDiv.appendChild(addBtn);
+        card.appendChild(topDiv);
+        card.appendChild(bottomDiv);
+        grid.appendChild(card);
+    });
+
+    document.getElementById('package-total-price').textContent = formatTL(total);
     window.scrollTo({ top: document.getElementById('wizard-container-box').offsetTop - 40, behavior: 'smooth' });
 }
 
@@ -693,17 +648,24 @@ function addAllRecommendedToCart() {
 }
 
 function askHeroAIAboutReport() {
-    toggleHeroAI();
+    if (typeof toggleHeroAI === 'function') {
+        toggleHeroAI();
+    } else if (typeof toggleAiModal === 'function') {
+        toggleAiModal(true);
+    }
     const input = document.getElementById('ai-user-input');
     if (input) {
-        input.value = "Ergoterapi testini çözdüm (" + selectedArea + "). Raporumdaki tavsiyeler ve ürünler hakkında bana daha detaylı bilgi verir misin?";
-        sendAIMessage();
+        input.value = "Ergoterapi testini çözdüm (Alan: " + selectedArea + ", Şiddet: " + selectedSeverity + ", Profil: " + selectedProfile + "). Raporumdaki tavsiyeler ve ürünler hakkında bana daha detaylı bilgi verir misin?";
+        if (typeof sendAIMessage === 'function') {
+            sendAIMessage();
+        }
     }
 }
 
 function resetWizard() {
     selectedArea = '';
     selectedDifficulty = '';
+    selectedDifficultyTitle = '';
     selectedSeverity = '';
     selectedProfile = '';
     recommendedProducts = [];

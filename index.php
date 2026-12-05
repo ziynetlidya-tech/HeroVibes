@@ -4,6 +4,7 @@ $active_page = "home";
 require_once __DIR__ . '/includes/header.php';
 
 $tum_urunler = get_tum_urunler();
+$toplam_urun_sayisi = count($tum_urunler);
 $urunler = array_slice($tum_urunler, 0, 8);
 $askida_stats = get_askida_istatistikleri();
 ?>
@@ -87,25 +88,29 @@ $askida_stats = get_askida_istatistikleri();
 
         <div class="product-grid">
             <?php foreach ($urunler as $u): ?>
+                <?php
+                $js_title = htmlspecialchars(json_encode($u['baslik'], JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8');
+                $js_img = htmlspecialchars(json_encode($u['resim'], JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8');
+                ?>
                 <div class="product-card">
                     <div class="product-img-box">
-                        <img src="<?= htmlspecialchars($u['resim']) ?>" alt="<?= htmlspecialchars($u['baslik']) ?>" loading="lazy" onerror="this.src='assets/images/hero-banner.jpg'">
-                        <span class="badge-tag"><?= htmlspecialchars($u['kategori']) ?></span>
-                        <?php if ($u['ergoterapi_onay']): ?>
+                        <img src="<?= htmlspecialchars($u['resim'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($u['baslik'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" onerror="this.src='assets/images/hero-banner.jpg'">
+                        <span class="badge-tag"><?= htmlspecialchars($u['kategori'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <?php if (!empty($u['ergoterapi_onay'])): ?>
                             <span class="badge-verified">✓ Onaylı</span>
                         <?php endif; ?>
                     </div>
                     <div class="product-body">
-                        <span class="product-category"><?= htmlspecialchars($u['kategori']) ?></span>
-                        <a href="urun-detay.php?slug=<?= urlencode($u['slug']) ?>" class="product-title" data-sesli="<?= htmlspecialchars($u['baslik']) ?>">
-                            <?= htmlspecialchars($u['baslik']) ?>
+                        <span class="product-category"><?= htmlspecialchars($u['kategori'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <a href="urun-detay.php?slug=<?= urlencode($u['slug']) ?>" class="product-title" data-sesli="<?= htmlspecialchars($u['baslik'], ENT_QUOTES, 'UTF-8') ?>">
+                            <?= htmlspecialchars($u['baslik'], ENT_QUOTES, 'UTF-8') ?>
                         </a>
-                        <p class="product-desc" data-sesli="<?= htmlspecialchars($u['ozet']) ?>">
-                            <?= htmlspecialchars($u['ozet']) ?>
+                        <p class="product-desc" data-sesli="<?= htmlspecialchars($u['ozet'], ENT_QUOTES, 'UTF-8') ?>">
+                            <?= htmlspecialchars($u['ozet'], ENT_QUOTES, 'UTF-8') ?>
                         </p>
-                        
+
                         <div class="product-features-mini">
-                            <?php if ($u['braille_destegi']): ?>
+                            <?php if (!empty($u['braille_destegi'])): ?>
                                 <span class="feature-pill">⠃ Braille</span>
                             <?php endif; ?>
                             <span class="feature-pill">⚡ Ergoterapi</span>
@@ -115,13 +120,13 @@ $askida_stats = get_askida_istatistikleri();
                         <div class="product-footer">
                             <div class="price-box">
                                 <?php if (!empty($u['eski_fiyat'])): ?>
-                                    <span class="old-price"><?= number_format($u['eski_fiyat'], 2, ',', '.') ?> TL</span>
+                                    <span class="old-price"><?= number_format((float)$u['eski_fiyat'], 2, ',', '.') ?> TL</span>
                                 <?php endif; ?>
-                                <span class="current-price" data-sesli="<?= number_format($u['fiyat'], 2, ',', '.') ?> Türk Lirası">
-                                    <?= number_format($u['fiyat'], 2, ',', '.') ?> TL
+                                <span class="current-price" data-sesli="<?= number_format((float)$u['fiyat'], 2, ',', '.') ?> Türk Lirası">
+                                    <?= number_format((float)$u['fiyat'], 2, ',', '.') ?> TL
                                 </span>
                             </div>
-                            <button type="button" class="btn-card-action" onclick="addToCart(<?= $u['id'] ?>, '<?= addslashes($u['baslik']) ?>', <?= $u['fiyat'] ?>, '<?= $u['resim'] ?>')" aria-label="<?= htmlspecialchars($u['baslik']) ?> sepete ekle">
+                            <button type="button" class="btn-card-action" onclick="addToCart(<?= (int)$u['id'] ?>, <?= $js_title ?>, <?= (float)$u['fiyat'] ?>, <?= $js_img ?>)" aria-label="<?= htmlspecialchars($u['baslik'], ENT_QUOTES, 'UTF-8') ?> sepete ekle">
                                 🛒 Ekle
                             </button>
                         </div>
@@ -132,7 +137,7 @@ $askida_stats = get_askida_istatistikleri();
 
         <div style="text-align:center; margin-top:36px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
             <a href="urunler.php" class="btn btn-accent" style="padding:14px 32px; font-size:1.05rem;">
-                Tüm Ürün Kataloğunu Görüntüle (<?= count($urunler) ?> Ürün) →
+                Tüm Ürün Kataloğunu Görüntüle (<?= $toplam_urun_sayisi ?> Ürün) →
             </a>
         </div>
     </div>
@@ -150,10 +155,10 @@ $askida_stats = get_askida_istatistikleri();
                     Hangi Ürünün Size Uygun Olduğundan Emin Değil Misiniz?
                 </h3>
                 <p style="font-size:0.92rem; color:#64748B; line-height:1.6; margin-bottom:20px;">
-                    Uzm. Ergoterapist Ziynet Lidya Akbal'ın hazırladığı 3 adımlı kısa testi çözerek, ihtiyaç alanınıza ve günlük yaşam zorluklarınıza en uygun kişisel bağımsız yaşam paketini hemen keşfedin.
+                    Uzm. Ergoterapist Ziynet Lidya Akbal'ın hazırladığı 4 adımlı kısa testi çözerek, ihtiyaç alanınıza ve günlük yaşam zorluklarınıza en uygun kişisel bağımsız yaşam paketini hemen keşfedin.
                 </p>
                 <a href="ergoterapi-testi.php" class="btn btn-accent" style="padding:12px 24px;">
-                    🩺 3 Adımda İhtiyaç Testini Başlat →
+                    🩺 4 Adımda İhtiyaç Testini Başlat →
                 </a>
             </div>
 
@@ -167,7 +172,7 @@ $askida_stats = get_askida_istatistikleri();
                 <p style="font-size:0.92rem; color:#CBD5E1; line-height:1.6; margin-bottom:20px;">
                     Parkinson, Alzheimer, tremor, artrit, görme veya işitme kısıtlılıklarında bilimsel ergoterapi ev tavsiyeleri alın, merak ettiğiniz ürünün özelliklerini anında öğrenin.
                 </p>
-                <button type="button" onclick="toggleAiModal(true)" class="btn btn-accent" style="padding:12px 24px;">
+                <button type="button" onclick="openHeroAIChat()" class="btn btn-accent" style="padding:12px 24px;">
                     💬 HeroAI ile Hemen Konuş →
                 </button>
             </div>
@@ -192,17 +197,17 @@ $askida_stats = get_askida_istatistikleri();
                     + 100 TL Askıya Bırak
                 </button>
                 <a href="askida-urun.php" class="btn btn-outline-light" style="font-size:0.9rem;">
-                    Dayanışma Detayları →
+                    Kategori &amp; Cihaz Seç →
                 </a>
             </div>
         </div>
         <div class="askida-stats">
-            <div class="stat-number" data-sesli="Toplam havuz: <?= number_format($askida_stats['toplam_tutar'], 2, ',', '.') ?> Türk Lirası">
-                <?= number_format($askida_stats['toplam_tutar'], 2, ',', '.') ?> TL
+            <div class="stat-number" data-sesli="Toplam havuz: <?= number_format((float)$askida_stats['toplam_tutar'], 2, ',', '.') ?> Türk Lirası">
+                <?= number_format((float)$askida_stats['toplam_tutar'], 2, ',', '.') ?> TL
             </div>
             <div class="stat-label">Askıda Biriken Destek Havuzu</div>
             <div style="margin-top:14px; font-size:0.88rem; color:#E2E8F0;">
-                Bugüne kadar <strong><?= $askida_stats['toplam_bagisci'] ?></strong> duyarlı bağışçımız destek oldu.
+                Bugüne kadar <strong><?= (int)$askida_stats['toplam_bagisci'] ?></strong> duyarlı bağışçımız destek oldu.
             </div>
         </div>
     </div>
@@ -223,5 +228,15 @@ $askida_stats = get_askida_istatistikleri();
         </div>
     </div>
 </section>
+
+<script>
+function openHeroAIChat() {
+    if (typeof toggleHeroAI === 'function') {
+        toggleHeroAI();
+    } else if (typeof toggleAiModal === 'function') {
+        toggleAiModal(true);
+    }
+}
+</script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

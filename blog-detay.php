@@ -6,6 +6,7 @@ $db = get_db_connection();
 $yazi = null;
 $diger_yazilar = [];
 $ilgili_urunler = [];
+$toplam_urun_sayisi = 0;
 
 if ($db && !empty($slug)) {
     try {
@@ -14,12 +15,13 @@ if ($db && !empty($slug)) {
         $yazi = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($yazi) {
-            // İlgili diğer makaleler (aynı veya farklı kategori)
-            $stmt_other = $db->prepare("SELECT id, baslik, slug, kategori, resim, okunma_suresi FROM blog_yazilari WHERE id != ? ORDER BY id ASC LIMIT 3");
+            $stmt_other = $db->prepare("SELECT id, baslik, slug, kategori, resim, okunma_suresi FROM blog_yazilari WHERE id != ? ORDER BY tarih DESC, id DESC LIMIT 3");
             $stmt_other->execute([$yazi['id']]);
             $diger_yazilar = $stmt_other->fetchAll(PDO::FETCH_ASSOC);
 
-            // Makaleyle ilgili 3 ürün seç
+            $stmt_cnt = $db->query("SELECT COUNT(*) FROM urunler");
+            $toplam_urun_sayisi = (int)$stmt_cnt->fetchColumn();
+
             $kat = $yazi['kategori'];
             $urun_kat = "Ortopedik Destek";
             if (strpos($kat, 'Görme') !== false) $urun_kat = "Görme Desteği";
@@ -44,9 +46,14 @@ if (!$yazi) {
     exit;
 }
 
-$page_title = htmlspecialchars($yazi['baslik']) . " | HeroVibes Rehber";
+$page_title = htmlspecialchars($yazi['baslik'], ENT_QUOTES, 'UTF-8') . " | HeroVibes Rehber";
 $active_page = "blog";
 require_once __DIR__ . '/includes/header.php';
+
+$coklu_yazar = (strpos($yazi['yazar'], '&') !== false || strpos($yazi['yazar'], ',') !== false);
+$yazar_biyografi = $coklu_yazar
+    ? "HeroVibes Kurucu Ekibi & Klinik Danışma Kurulu. Nörolojik, ortopedik ve duyusal kısıtlılık yaşayan bireyler için ergoterapi, evrensel tasarım ve erişilebilir teknoloji çözümleri geliştirmektedir."
+    : "HeroVibes Kurucu Ortağı & Klinik Ergoterapi Lideri. Nörolojik, ortopedik ve geriatrik kısıtlılık yaşayan bireylerin bağımsız yaşama katılımı, ev ergonomisi ve yardımcı teknoloji rehabilitasyonu alanında çalışmalar yürütmektedir.";
 ?>
 
 <div class="container section-padding" style="max-width:940px;">
@@ -54,7 +61,7 @@ require_once __DIR__ . '/includes/header.php';
     <nav style="font-size:0.85rem; color:#64748B; margin-bottom:24px;" aria-label="Sayfa Yolu">
         <a href="index.php" style="color:#0A192F; text-decoration:none;">Ana Sayfa</a> /
         <a href="blog.php" style="color:#0A192F; text-decoration:none;">Rehber &amp; Blog</a> /
-        <span style="color:var(--accent-hover); font-weight:700;"><?= htmlspecialchars($yazi['baslik']) ?></span>
+        <span style="color:var(--accent-hover); font-weight:700;"><?= htmlspecialchars($yazi['baslik'], ENT_QUOTES, 'UTF-8') ?></span>
     </nav>
 
     <!-- Ana Makale Kartı -->
@@ -62,17 +69,17 @@ require_once __DIR__ . '/includes/header.php';
         <!-- Kategori & Meta Bilgileri -->
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
             <span style="background:#E0F9FA; color:#0A192F; font-size:0.85rem; font-weight:800; padding:4px 14px; border-radius:6px; letter-spacing:0.5px;">
-                <?= htmlspecialchars($yazi['kategori']) ?>
+                <?= htmlspecialchars($yazi['kategori'], ENT_QUOTES, 'UTF-8') ?>
             </span>
             <div style="font-size:0.88rem; color:#64748B;">
-                <span>📅 <?= date('d.m.Y', strtotime($yazi['tarih'])) ?></span> &bull; 
-                <span>⏱️ <?= $yazi['okunma_suresi'] ?> dakika okuma</span>
+                <span>📅 <?= date('d.m.Y', strtotime($yazi['tarih'])) ?></span> &bull;
+                <span>⏱️ <?= (int)$yazi['okunma_suresi'] ?> dakika okuma</span>
             </div>
         </div>
 
         <!-- Başlık -->
         <h1 style="font-size:2.2rem; font-weight:900; color:#0A192F; line-height:1.3; margin-bottom:18px;">
-            <?= htmlspecialchars($yazi['baslik']) ?>
+            <?= htmlspecialchars($yazi['baslik'], ENT_QUOTES, 'UTF-8') ?>
         </h1>
 
         <!-- Yazar ve Eylemler Çubuğu -->
@@ -82,7 +89,7 @@ require_once __DIR__ . '/includes/header.php';
                     🩺
                 </div>
                 <div>
-                    <strong style="display:block; color:#0A192F; font-size:0.95rem;"><?= htmlspecialchars($yazi['yazar']) ?></strong>
+                    <strong style="display:block; color:#0A192F; font-size:0.95rem;"><?= htmlspecialchars($yazi['yazar'], ENT_QUOTES, 'UTF-8') ?></strong>
                     <span style="font-size:0.8rem; color:#64748B;">HeroVibes Klinik Danışma Kurulu</span>
                 </div>
             </div>
@@ -103,12 +110,12 @@ require_once __DIR__ . '/includes/header.php';
 
         <!-- Kapak Görseli -->
         <div style="border-radius:16px; overflow:hidden; margin-bottom:32px; background:#F8FAFC; max-height:420px;">
-            <img src="<?= htmlspecialchars($yazi['resim']) ?>" alt="<?= htmlspecialchars($yazi['baslik']) ?>" onerror="this.src='assets/images/hero-banner.jpg'" style="width:100%; height:100%; object-fit:cover;">
+            <img src="<?= htmlspecialchars($yazi['resim'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($yazi['baslik'], ENT_QUOTES, 'UTF-8') ?>" onerror="this.src='assets/images/hero-banner.jpg'" style="width:100%; height:100%; object-fit:cover;">
         </div>
 
         <!-- Özet Kutusu -->
         <div style="background:#F8FAFC; border-left:4px solid #00C4CC; padding:18px 24px; border-radius:8px; margin-bottom:32px; font-size:1.05rem; font-weight:600; color:#1E293B; line-height:1.7;">
-            💡 <strong>Klinik Özet:</strong> <?= htmlspecialchars($yazi['ozet']) ?>
+            💡 <strong>Klinik Özet:</strong> <?= htmlspecialchars($yazi['ozet'], ENT_QUOTES, 'UTF-8') ?>
         </div>
 
         <!-- Makale Ana Metni -->
@@ -123,10 +130,10 @@ require_once __DIR__ . '/includes/header.php';
             </div>
             <div>
                 <h4 style="margin:0 0 6px; color:#0A192F; font-size:1.15rem; font-weight:800;">
-                    <?= htmlspecialchars($yazi['yazar']) ?>
+                    <?= htmlspecialchars($yazi['yazar'], ENT_QUOTES, 'UTF-8') ?>
                 </h4>
                 <p style="margin:0; font-size:0.88rem; color:#475569; line-height:1.6;">
-                    HeroVibes Kurucu Ortağı &amp; Klinik Ergoterapi Lideri. Nörolojik, ortopedik ve geriatrik kısıtlılık yaşayan bireylerin bağımsız yaşama katılımı, ev ergonomisi ve yardımcı teknoloji rehabilitasyonu alanında çalışmalar yürütmektedir.
+                    <?= htmlspecialchars($yazar_biyografi, ENT_QUOTES, 'UTF-8') ?>
                 </p>
             </div>
         </div>
@@ -144,27 +151,31 @@ require_once __DIR__ . '/includes/header.php';
                         </h3>
                     </div>
                     <a href="urunler.php" style="color:var(--accent-hover); font-weight:700; text-decoration:none; font-size:0.9rem;">
-                        Tüm Ürünleri Gör (60) →
+                        Tüm Ürünleri Gör<?= $toplam_urun_sayisi > 0 ? " ({$toplam_urun_sayisi})" : '' ?> →
                     </a>
                 </div>
 
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px;">
                     <?php foreach ($ilgili_urunler as $prod): ?>
+                        <?php
+                        $js_prod_title = htmlspecialchars(json_encode($prod['baslik'], JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8');
+                        $js_prod_img = htmlspecialchars(json_encode($prod['resim'], JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8');
+                        ?>
                         <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:14px; padding:16px; text-align:center; display:flex; flex-direction:column; justify-content:space-between;">
                             <div>
-                                <img src="<?= htmlspecialchars($prod['resim']) ?>" alt="<?= htmlspecialchars($prod['baslik']) ?>" onerror="this.src='assets/images/hero-banner.jpg'" style="width:100%; height:140px; object-fit:cover; border-radius:10px; margin-bottom:12px;">
-                                <span style="font-size:0.75rem; color:#64748B; display:block; margin-bottom:4px;"><?= htmlspecialchars($prod['kategori']) ?></span>
+                                <img src="<?= htmlspecialchars($prod['resim'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($prod['baslik'], ENT_QUOTES, 'UTF-8') ?>" onerror="this.src='assets/images/hero-banner.jpg'" style="width:100%; height:140px; object-fit:cover; border-radius:10px; margin-bottom:12px;">
+                                <span style="font-size:0.75rem; color:#64748B; display:block; margin-bottom:4px;"><?= htmlspecialchars($prod['kategori'], ENT_QUOTES, 'UTF-8') ?></span>
                                 <h4 style="font-size:0.95rem; font-weight:800; color:#0A192F; margin-bottom:8px; line-height:1.4; min-height:40px;">
                                     <a href="urun-detay.php?slug=<?= urlencode($prod['slug']) ?>" style="color:#0A192F; text-decoration:none;">
-                                        <?= htmlspecialchars($prod['baslik']) ?>
+                                        <?= htmlspecialchars($prod['baslik'], ENT_QUOTES, 'UTF-8') ?>
                                     </a>
                                 </h4>
                             </div>
                             <div>
                                 <strong style="color:var(--primary); font-size:1.15rem; display:block; margin:8px 0 10px;">
-                                    <?= number_format($prod['fiyat'], 2, ',', '.') ?> TL
+                                    <?= number_format((float)$prod['fiyat'], 2, ',', '.') ?> TL
                                 </strong>
-                                <button type="button" onclick="addToCart(<?= $prod['id'] ?>, '<?= addslashes($prod['baslik']) ?>', <?= $prod['fiyat'] ?>, '<?= $prod['resim'] ?>')" class="btn btn-accent" style="width:100%; font-size:0.85rem; padding:8px 12px; justify-content:center;">
+                                <button type="button" onclick="addToCart(<?= (int)$prod['id'] ?>, <?= $js_prod_title ?>, <?= (float)$prod['fiyat'] ?>, <?= $js_prod_img ?>)" class="btn btn-accent" style="width:100%; font-size:0.85rem; padding:8px 12px; justify-content:center;">
                                     🛒 Sepete Ekle
                                 </button>
                             </div>
@@ -183,11 +194,11 @@ require_once __DIR__ . '/includes/header.php';
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
                     <?php foreach ($diger_yazilar as $dy): ?>
                         <a href="blog-detay.php?slug=<?= urlencode($dy['slug']) ?>" style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:14px; text-decoration:none; display:flex; gap:12px; align-items:center; transition:var(--transition);" onmouseover="this.style.borderColor='#00C4CC'" onmouseout="this.style.borderColor='#E2E8F0'">
-                            <img src="<?= htmlspecialchars($dy['resim']) ?>" alt="<?= htmlspecialchars($dy['baslik']) ?>" onerror="this.src='assets/images/hero-banner.jpg'" style="width:60px; height:60px; object-fit:cover; border-radius:8px; flex-shrink:0;">
+                            <img src="<?= htmlspecialchars($dy['resim'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($dy['baslik'], ENT_QUOTES, 'UTF-8') ?>" onerror="this.src='assets/images/hero-banner.jpg'" style="width:60px; height:60px; object-fit:cover; border-radius:8px; flex-shrink:0;">
                             <div>
-                                <span style="font-size:0.7rem; color:var(--accent-hover); font-weight:700; display:block;"><?= htmlspecialchars($dy['kategori']) ?></span>
+                                <span style="font-size:0.7rem; color:var(--accent-hover); font-weight:700; display:block;"><?= htmlspecialchars($dy['kategori'], ENT_QUOTES, 'UTF-8') ?></span>
                                 <h5 style="margin:2px 0 0; font-size:0.85rem; font-weight:800; color:#0A192F; line-height:1.3;">
-                                    <?= htmlspecialchars($dy['baslik']) ?>
+                                    <?= htmlspecialchars($dy['baslik'], ENT_QUOTES, 'UTF-8') ?>
                                 </h5>
                             </div>
                         </a>
@@ -211,7 +222,7 @@ let articleUtterance = null;
 
 function toggleReadArticle() {
     if (!('speechSynthesis' in window)) {
-        alert('Tarayıcınız sesli okuma özelliğini desteklemiyor.');
+        showToast('Tarayıcınız sesli okuma özelliğini desteklemiyor.', 'error');
         return;
     }
 
@@ -220,7 +231,7 @@ function toggleReadArticle() {
     if (isArticleSpeaking) {
         window.speechSynthesis.cancel();
         isArticleSpeaking = false;
-        btnText.innerText = 'Sesli Dinle';
+        btnText.textContent = 'Sesli Dinle';
         showToast('Sesli okuma durduruldu.', 'info');
     } else {
         const bodyText = document.getElementById('article-main-body').innerText;
@@ -233,17 +244,17 @@ function toggleReadArticle() {
 
         articleUtterance.onend = function() {
             isArticleSpeaking = false;
-            btnText.innerText = 'Sesli Dinle';
+            btnText.textContent = 'Sesli Dinle';
         };
 
         articleUtterance.onerror = function() {
             isArticleSpeaking = false;
-            btnText.innerText = 'Sesli Dinle';
+            btnText.textContent = 'Sesli Dinle';
         };
 
         window.speechSynthesis.speak(articleUtterance);
         isArticleSpeaking = true;
-        btnText.innerText = 'Durdur ⏹️';
+        btnText.textContent = 'Durdur ⏹️';
         showToast('Makale sesli okunuyor...', 'success');
     }
 }
